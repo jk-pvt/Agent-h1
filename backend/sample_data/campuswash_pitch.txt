@@ -1,0 +1,20 @@
+CAMPUSWASH — PITCH & BUSINESS OVERVIEW
+Tagline: Smart, affordable laundry pickup & delivery for college students.
+
+1. THE PROBLEM
+College hostel students spend 3–4 hours every weekend washing, drying, and ironing clothes or dealing with unreliable local dhobis who lose clothes and miss delivery times. Existing app-based laundry services (like UrbanClap/UClean) charge ₹350–₹500 per load, which is too expensive for students.
+
+2. OUR SOLUTION
+CampusWash offers a ₹199/month student subscription for 4 weekly laundry pickups (up to 6 kg/week) with AI-assisted route batching across campus hostels and automated WhatsApp pickup reminders.
+
+3. KEY CLAIMS & ASSUMPTIONS
+- 80% of hostel students will pay ₹199/month for weekly laundry pickup.
+- Our unit cost per pickup (washing + folding + delivery rider) is ₹110/month per student, leaving an ₹89/month gross margin.
+- Local laundromats have 40% idle capacity on weekdays and will partner with us for ₹15/kg.
+- We can acquire 500 paying students in Month 1 using only campus ambassador word-of-mouth (zero paid ads).
+- Note from co-founder meeting: Earlier survey of 12 friends showed 9 wanted free trials, and 4 said ₹199/month felt high compared to ₹100 hostel washing machine access.
+
+4. COMPETITORS
+- Local Hostel Dhobi: ₹100–₹150/month, inconsistent quality, no tracking, cash only.
+- UClean / LaundroKart: ₹350+/wash, targets working professionals, no student hostel subscription.
+- Hostel Washing Machines: ₹30–₹50/wash, long queues on Sunday evenings, students still have to dry and fold.
