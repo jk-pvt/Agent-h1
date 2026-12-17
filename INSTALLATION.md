@@ -1,4 +1,4 @@
-# INSTALLATION.md — FOUNDERMIND AI
+# INSTALLATION.md — CoFo AI
 
 ## Prerequisites
 - **Python:** 3.11+ (tested on Python 3.14.3)

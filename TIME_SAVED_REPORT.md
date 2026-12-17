@@ -1,7 +1,7 @@
-# TIME_SAVED_REPORT.md — FOUNDERMIND AI
+# TIME_SAVED_REPORT.md — CoFo AI
 
 ## Methodology & Formula
-FOUNDERMIND AI measures time saved **honestly** by including human review and correction time alongside AI processing time:
+CoFo AI measures time saved **honestly** by including human review and correction time alongside AI processing time:
 
 $$\text{Total AI-Assisted Time} = \text{AI Processing} + \text{Human Review} + \text{Correction}$$
 $$\text{Time Saved} = \text{Manual Time} - \text{Total AI-Assisted Time}$$

@@ -58,102 +58,100 @@ export default function SimulatorPage() {
     <AppShell onStartupChange={(id) => { setStartupId(id); loadAll(id); }}>
       <div className="max-w-6xl mx-auto space-y-6">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-zinc-950 tracking-tight">
             Module 3 — Decision Simulator (Deterministic Python)
           </h1>
-          <p className="text-sm text-slate-600">
-            All financial calculations run in deterministic Python — never
-            LLM-invented math. Forecasts are labeled as scenarios, not
-            guaranteed predictions.
+          <p className="text-sm text-zinc-600">
+            Zero LLM-invented numbers. Every calculation runs deterministically in Python and is labeled as a scenario forecast.
           </p>
         </div>
 
         <form
           onSubmit={runSim}
-          className="bg-white border border-slate-200 rounded-lg p-5 grid grid-cols-1 sm:grid-cols-3 gap-4"
+          className="card-bw p-5 grid grid-cols-1 sm:grid-cols-3 gap-4"
         >
           <div className="sm:col-span-3">
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
               Scenario Title
             </label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm"
+              className="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-zinc-950"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
               Current Price (₹/mo)
             </label>
             <input
               type="number"
               value={currentPrice}
               onChange={(e) => setCurrentPrice(Number(e.target.value))}
-              className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm"
+              className="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-zinc-950"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
               Proposed Price (₹/mo)
             </label>
             <input
               type="number"
               value={proposedPrice}
               onChange={(e) => setProposedPrice(Number(e.target.value))}
-              className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm"
+              className="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-zinc-950"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
               Monthly Customers
             </label>
             <input
               type="number"
               value={customers}
               onChange={(e) => setCustomers(Number(e.target.value))}
-              className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm"
+              className="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-zinc-950"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
               Expected Volume Change (%)
             </label>
             <input
               type="number"
               value={conversionDelta}
               onChange={(e) => setConversionDelta(Number(e.target.value))}
-              className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm"
+              className="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-zinc-950"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
               Variable Cost / Customer (₹)
             </label>
             <input
               type="number"
               value={varCost}
               onChange={(e) => setVarCost(Number(e.target.value))}
-              className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm"
+              className="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-zinc-950"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
               Fixed Monthly Cost (₹)
             </label>
             <input
               type="number"
               value={fixedCost}
               onChange={(e) => setFixedCost(Number(e.target.value))}
-              className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm"
+              className="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-zinc-950"
             />
           </div>
           <div className="sm:col-span-3 flex justify-end">
             <button
               type="submit"
               disabled={running || !startupId}
-              className="px-5 py-2 bg-blue-600 text-white text-sm font-semibold rounded-md hover:bg-blue-700"
+              className="px-5 py-2 bg-zinc-950 text-white text-sm font-semibold rounded-md hover:bg-zinc-800 transition-colors"
             >
               {running ? "Calculating..." : "Run Deterministic Simulation"}
             </button>
@@ -162,48 +160,45 @@ export default function SimulatorPage() {
 
         <div className="space-y-4">
           {scenarios.map((s) => (
-            <div
-              key={s.id}
-              className="bg-white border border-slate-200 rounded-lg p-5 space-y-3"
-            >
+            <div key={s.id} className="card-bw p-5 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold text-slate-900">{s.title}</h3>
-                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-800">
+                <h3 className="font-semibold text-zinc-950">{s.title}</h3>
+                <span className="text-xs font-semibold px-2.5 py-0.5 rounded border border-zinc-300 text-zinc-700">
                   Scenario Forecast Only
                 </span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-                <div className="bg-slate-50 p-3 rounded">
-                  <div className="text-xs text-slate-500">Current Revenue</div>
-                  <div className="font-bold">
+                <div className="bg-zinc-50 border border-zinc-200 p-3 rounded-md">
+                  <div className="text-xs text-zinc-500">Current Revenue</div>
+                  <div className="font-bold font-mono">
                     ₹{s.estimated_outcome.current_monthly_revenue}
                   </div>
                 </div>
-                <div className="bg-slate-50 p-3 rounded">
-                  <div className="text-xs text-slate-500">Projected Revenue</div>
-                  <div className="font-bold">
+                <div className="bg-zinc-50 border border-zinc-200 p-3 rounded-md">
+                  <div className="text-xs text-zinc-500">Projected Revenue</div>
+                  <div className="font-bold font-mono">
                     ₹{s.estimated_outcome.projected_monthly_revenue}
                   </div>
                 </div>
-                <div className="bg-slate-50 p-3 rounded">
-                  <div className="text-xs text-slate-500">Current Net Profit</div>
-                  <div className="font-bold">
+                <div className="bg-zinc-50 border border-zinc-200 p-3 rounded-md">
+                  <div className="text-xs text-zinc-500">Current Net Profit</div>
+                  <div className="font-bold font-mono">
                     ₹{s.estimated_outcome.current_net_profit}
                   </div>
                 </div>
-                <div className="bg-slate-50 p-3 rounded">
-                  <div className="text-xs text-slate-500">
+                <div className="bg-zinc-950 text-white p-3 rounded-md">
+                  <div className="text-xs text-zinc-400">
                     Projected Net Profit
                   </div>
-                  <div className="font-bold text-green-700">
+                  <div className="font-bold font-mono">
                     ₹{s.estimated_outcome.projected_net_profit}
                   </div>
                 </div>
               </div>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-zinc-600">
                 <strong>Methodology:</strong> {s.calculation_methodology}
               </p>
-              <p className="text-xs text-red-700">
+              <p className="text-xs text-zinc-900 border-l-2 border-zinc-950 pl-2">
                 <strong>Risks:</strong> {s.risks}
               </p>
             </div>

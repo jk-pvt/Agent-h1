@@ -199,6 +199,25 @@ export interface HumanDecision {
   decided_at: string;
 }
 
+export interface WorkflowRun {
+  id: number;
+  workflow_uid: string;
+  selected_modules: string[];
+  input_documents: string[];
+  ai_model_used: string;
+  processing_status: string;
+  generated_findings: Record<string, unknown>;
+  evidence_references: Array<{
+    source_name: string;
+    excerpt: string;
+    score?: number;
+  }>;
+  errors?: string | null;
+  duration_seconds: number;
+  created_at: string;
+  completed_at?: string | null;
+}
+
 export interface TimeSummary {
   total_tasks: number;
   total_manual_minutes: number;

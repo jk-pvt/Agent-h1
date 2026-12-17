@@ -1,11 +1,11 @@
-# FOUNDERMIND AI
+# CoFo AI
 
-**AI-Powered Founder Intelligence & Decision Support System**  
+**AI-Powered Co-Founder Intelligence & Decision Support System**  
 **Tagline:** *AI THINKS. EVIDENCE CHALLENGES. HUMANS DECIDE.*  
 **Competition:** AI Agents for Founders Challenge — HETIC 2026
 
 ## What It Does
-FOUNDERMIND AI helps early-stage founders turn scattered pitch decks, assumptions, meeting notes, and investor feedback into structured, evidence-backed decisions—while **preserving human decision-making authority** at every step.
+CoFo AI helps early-stage founders turn scattered pitch decks, assumptions, meeting notes, and investor feedback into structured, evidence-backed decisions—while **preserving human decision-making authority** at every step.
 
 ### Six Interconnected Modules
 1. **Assumption Intelligence:** Extracts business assumptions, detects contradictions across uploaded documents, and flags unsupported claims.

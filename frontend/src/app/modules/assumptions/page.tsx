@@ -66,61 +66,57 @@ export default function AssumptionsPage() {
       <div className="max-w-6xl mx-auto space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">
+            <h1 className="text-2xl font-bold text-zinc-950 tracking-tight">
               Module 1 — Assumption Intelligence
             </h1>
-            <p className="text-sm text-slate-600">
-              Identifies unsupported claims, contradictions, and business risks.
-              AI never auto-validates assumptions.
+            <p className="text-sm text-zinc-600">
+              CoFo surfaces leaps of faith, document contradictions, and business risks — and never auto-validates any claim.
             </p>
           </div>
           <button
             onClick={runAnalysis}
             disabled={running || !startupId}
-            className="px-4 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-md hover:bg-blue-700 disabled:opacity-50"
+            className="px-4 py-2.5 bg-zinc-950 text-white text-sm font-semibold rounded-md hover:bg-zinc-800 disabled:opacity-50 transition-colors"
           >
-            {running ? "Analyzing with Local AI..." : "Run Assumption Analysis"}
+            {running ? "CoFo is auditing..." : "Run Assumption Audit"}
           </button>
         </div>
 
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 rounded-md p-3 text-sm">
+          <div className="bg-zinc-100 border border-zinc-950 text-zinc-950 rounded-md p-3 text-sm font-medium">
             {error}
           </div>
         )}
 
         <div className="space-y-4">
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-zinc-950">
             Extracted Assumptions ({assumptions.length})
           </h2>
           {assumptions.map((a) => (
-            <div
-              key={a.id}
-              className="bg-white border border-slate-200 rounded-lg p-5 space-y-3"
-            >
+            <div key={a.id} className="card-bw p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono font-bold bg-slate-100 px-2 py-0.5 rounded">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-mono font-bold bg-zinc-950 text-white px-2 py-0.5 rounded">
                     {a.assumption_code}
                   </span>
-                  <span className="text-xs font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700">
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded border border-zinc-300 text-zinc-800">
                     {a.category}
                   </span>
                   <span
                     className={`text-xs font-semibold px-2 py-0.5 rounded ${
                       a.severity === "Critical" || a.severity === "High"
-                        ? "bg-red-50 text-red-700"
-                        : "bg-amber-50 text-amber-700"
+                        ? "bg-zinc-900 text-white"
+                        : "bg-zinc-100 text-zinc-800"
                     }`}
                   >
                     {a.severity} Impact
                   </span>
-                  <span className="text-xs font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+                  <span className="text-xs font-medium px-2 py-0.5 rounded bg-zinc-100 text-zinc-700">
                     {a.evidence_status} ({a.evidence_strength_label})
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-violet-700">
+                  <span className="text-xs font-semibold text-zinc-700">
                     Founder: {a.founder_decision}
                   </span>
                   <button
@@ -132,47 +128,47 @@ export default function AssumptionsPage() {
                         desc: a.description,
                       })
                     }
-                    className="px-3 py-1.5 text-xs font-semibold bg-slate-900 text-white rounded-md hover:bg-slate-800"
+                    className="px-3 py-1.5 text-xs font-semibold bg-zinc-950 text-white rounded-md hover:bg-zinc-800"
                   >
-                    Review / Decide
+                    Challenge / Decide
                   </button>
                 </div>
               </div>
 
-              <p className="text-sm font-medium text-slate-900">
+              <p className="text-sm font-medium text-zinc-950">
                 {a.description}
               </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-600 bg-slate-50 p-3 rounded-md">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-zinc-600 bg-zinc-50 border border-zinc-200 p-3 rounded-md">
                 <div>
-                  <span className="font-semibold text-slate-700">Source:</span>{" "}
+                  <span className="font-semibold text-zinc-900">Source:</span>{" "}
                   {a.source_document}
                 </div>
                 <div>
-                  <span className="font-semibold text-slate-700">
-                    Suggested Validation:
+                  <span className="font-semibold text-zinc-900">
+                    Validation Idea:
                   </span>{" "}
                   {a.suggested_validation_method || "Run customer interviews"}
                 </div>
                 {a.supporting_evidence && (
                   <div className="md:col-span-2">
-                    <span className="font-semibold text-green-700">
+                    <span className="font-semibold text-zinc-900">
                       Supporting Evidence:
                     </span>{" "}
                     {a.supporting_evidence}
                   </div>
                 )}
                 {a.contradictory_evidence && (
-                  <div className="md:col-span-2">
-                    <span className="font-semibold text-red-700">
-                      Contradictory Evidence:
+                  <div className="md:col-span-2 border-l-2 border-zinc-950 pl-2">
+                    <span className="font-semibold text-zinc-950">
+                      Contradictory Evidence Flagged:
                     </span>{" "}
                     {a.contradictory_evidence}
                   </div>
                 )}
                 {a.founder_comments && (
-                  <div className="md:col-span-2 text-violet-800">
-                    <span className="font-semibold">Founder Comment:</span>{" "}
+                  <div className="md:col-span-2 text-zinc-950 font-medium">
+                    <span className="font-semibold">Founder Rationale:</span>{" "}
                     {a.founder_comments}
                   </div>
                 )}
@@ -182,32 +178,32 @@ export default function AssumptionsPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-zinc-950">
             Identified Business Risks ({risks.length})
           </h2>
           {risks.map((r) => (
             <div
               key={r.id}
-              className="bg-white border border-slate-200 rounded-lg p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              className="card-bw p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold px-2 py-0.5 rounded bg-red-50 text-red-700">
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded bg-zinc-950 text-white">
                     {r.severity}
                   </span>
-                  <span className="text-sm font-semibold text-slate-900">
+                  <span className="text-sm font-semibold text-zinc-950">
                     {r.title}
                   </span>
                 </div>
-                <p className="text-sm text-slate-600">{r.description}</p>
+                <p className="text-sm text-zinc-600">{r.description}</p>
                 {r.mitigation_suggestion && (
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-zinc-500">
                     Mitigation idea: {r.mitigation_suggestion}
                   </p>
                 )}
               </div>
               <div className="shrink-0 flex items-center gap-2">
-                <span className="text-xs font-semibold text-violet-700">
+                <span className="text-xs font-semibold text-zinc-700">
                   {r.founder_decision}
                 </span>
                 <button
@@ -219,7 +215,7 @@ export default function AssumptionsPage() {
                       desc: r.description,
                     })
                   }
-                  className="px-3 py-1.5 text-xs font-semibold bg-slate-900 text-white rounded-md hover:bg-slate-800"
+                  className="px-3 py-1.5 text-xs font-semibold bg-zinc-950 text-white rounded-md hover:bg-zinc-800"
                 >
                   Review
                 </button>

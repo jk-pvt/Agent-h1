@@ -2,7 +2,9 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #09090b;
+  --surface: #fafafa;
+  --border: #e4e4e7;
 }
 
 @theme inline {
@@ -12,15 +14,98 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background-color: #ffffff;
+  color: #09090b;
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Subtle editorial dot-grid on white */
+.bg-editorial-grid {
+  background-color: #ffffff;
+  background-image: radial-gradient(#e4e4e7 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Native <dialog> modal scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #18181b;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: #09090b;
+  max-width: 34rem;
+  width: calc(100% - 2rem);
+  box-shadow: 0 25px 50px -12px rgba(9, 9, 11, 0.25);
+}
+
+dialog::backdrop {
+  background: rgba(9, 9, 11, 0.55);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@keyframes cofoFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes cofoPulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+/* Compositor-safe entrance animations respecting reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-enter {
+    animation: cofoFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-delay-1 {
+    animation-delay: 60ms;
+  }
+
+  .animate-delay-2 {
+    animation-delay: 120ms;
+  }
+
+  .animate-delay-3 {
+    animation-delay: 180ms;
+  }
+
+  .animate-pulse-dot {
+    animation: cofoPulseDot 2.2s ease-in-out infinite;
+  }
+
+  dialog[open] {
+    animation: cofoFadeUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+.card-bw {
+  background-color: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 0.75rem;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.card-bw:hover {
+  border-color: #18181b;
+  box-shadow: 0 8px 24px -12px rgba(9, 9, 11, 0.14);
 }

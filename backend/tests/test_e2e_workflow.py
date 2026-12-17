@@ -28,7 +28,7 @@ def test_health_and_demo_auth():
     assert resp.status_code == 200
     data = resp.json()
     assert data["status"] == "ok"
-    assert data["app"] == "FOUNDERMIND AI"
+    assert data["app"] == "CoFo AI"
 
     auth_resp = client.post("/api/auth/demo")
     assert auth_resp.status_code == 200

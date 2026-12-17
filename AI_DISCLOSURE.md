@@ -1,4 +1,4 @@
-# AI_DISCLOSURE.md — FOUNDERMIND AI
+# AI_DISCLOSURE.md — CoFo AI
 
 **Competition:** AI Agents for Founders Challenge — HETIC 2026  
 **Policy Compliance:** Strict Equal Access AI Policy (100% Free & Open-Weight Local Runtime)

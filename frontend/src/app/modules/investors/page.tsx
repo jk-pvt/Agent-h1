@@ -26,6 +26,15 @@ export default function InvestorsPage() {
     setItems(list);
   }
 
+  function loadSampleFeedback() {
+    setInvestorName("Campus Fund — Partner Note");
+    setRawFeedback(
+      "Thanks for sharing CampusWash. We like the hostel density angle, but we're passing for now: " +
+        "(1) ₹199/mo seems tight once pickup rider logistics and ₹15/kg laundromat fees are included; " +
+        "(2) 12 friends surveyed isn't enough evidence of paid retention beyond a free trial. Happy to revisit once you have 50 paying weekly users."
+    );
+  }
+
   async function handleAnalyze(e: React.FormEvent) {
     e.preventDefault();
     if (!startupId) return;
@@ -51,33 +60,38 @@ export default function InvestorsPage() {
   return (
     <AppShell onStartupChange={(id) => { setStartupId(id); loadAll(id); }}>
       <div className="max-w-6xl mx-auto space-y-6">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">
-            Module 6 — Investor Intelligence
-          </h1>
-          <p className="text-sm text-slate-600">
-            Separates explicit investor feedback from AI-generated hypotheses
-            and prepares evidence-backed follow-up questions.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 className="text-2xl font-bold text-zinc-950 tracking-tight">
+              Module 6 — Investor Intelligence
+            </h1>
+            <p className="text-sm text-zinc-600">
+              Separates explicit investor feedback from AI hypotheses — never claims to know an investor&apos;s private mind.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={loadSampleFeedback}
+            className="shrink-0 px-3 py-1.5 text-xs font-semibold border border-zinc-950 rounded-md hover:bg-zinc-950 hover:text-white transition-colors"
+          >
+            Load Sample Investor Note
+          </button>
         </div>
 
-        <form
-          onSubmit={handleAnalyze}
-          className="bg-white border border-slate-200 rounded-lg p-5 space-y-4"
-        >
+        <form onSubmit={handleAnalyze} className="card-bw p-5 space-y-4">
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
               Investor / Fund Name
             </label>
             <input
               type="text"
               value={investorName}
               onChange={(e) => setInvestorName(e.target.value)}
-              className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm"
+              className="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-zinc-950"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
               Investor Feedback Email / Rejection Notes
             </label>
             <textarea
@@ -86,18 +100,18 @@ export default function InvestorsPage() {
               value={rawFeedback}
               onChange={(e) => setRawFeedback(e.target.value)}
               placeholder="Paste investor email or meeting feedback..."
-              className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm"
+              className="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-zinc-950"
             />
           </div>
           {error && (
-            <div className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-md p-3">
+            <div className="text-sm text-zinc-950 bg-zinc-100 border border-zinc-950 rounded-md p-3 font-medium">
               {error}
             </div>
           )}
           <button
             type="submit"
             disabled={running || !startupId}
-            className="px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-md hover:bg-blue-700 disabled:opacity-50"
+            className="px-4 py-2 bg-zinc-950 text-white text-sm font-semibold rounded-md hover:bg-zinc-800 disabled:opacity-50"
           >
             {running ? "Analyzing Feedback..." : "Analyze Investor Feedback"}
           </button>
@@ -105,34 +119,31 @@ export default function InvestorsPage() {
 
         <div className="space-y-4">
           {items.map((item) => (
-            <div
-              key={item.id}
-              className="bg-white border border-slate-200 rounded-lg p-5 space-y-3"
-            >
-              <div className="flex items-center justify-between">
-                <h3 className="font-semibold text-slate-900">
+            <div key={item.id} className="card-bw p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-semibold text-zinc-950">
                   {item.investor_name}
                 </h3>
-                <span className="text-xs text-amber-800 bg-amber-50 px-2 py-0.5 rounded">
+                <span className="text-xs text-zinc-700 border border-zinc-300 bg-zinc-50 px-2 py-0.5 rounded">
                   {item.limitations_note}
                 </span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div className="bg-slate-50 p-3 rounded">
-                  <div className="font-semibold text-slate-900 mb-1">
+                <div className="bg-zinc-50 border border-zinc-200 p-3 rounded">
+                  <div className="font-semibold text-zinc-950 mb-1">
                     Explicit Feedback Stated
                   </div>
-                  <ul className="list-disc pl-4 space-y-1 text-slate-700">
+                  <ul className="list-disc pl-4 space-y-1 text-zinc-700">
                     {item.explicit_reasons.map((r, i) => (
                       <li key={i}>{r}</li>
                     ))}
                   </ul>
                 </div>
-                <div className="bg-violet-50 p-3 rounded">
-                  <div className="font-semibold text-violet-900 mb-1">
+                <div className="bg-white border border-zinc-950 p-3 rounded">
+                  <div className="font-semibold text-zinc-950 mb-1">
                     AI Hypotheses (Unverified)
                   </div>
-                  <ul className="list-disc pl-4 space-y-1 text-violet-800">
+                  <ul className="list-disc pl-4 space-y-1 text-zinc-700">
                     {item.ai_hypotheses.map((h, i) => (
                       <li key={i}>{h}</li>
                     ))}
@@ -140,7 +151,7 @@ export default function InvestorsPage() {
                 </div>
               </div>
               {item.prep_questions.length > 0 && (
-                <div className="text-xs text-slate-700">
+                <div className="text-xs text-zinc-700">
                   <strong>Prep Questions for Next Pitch:</strong>{" "}
                   {item.prep_questions.join(" | ")}
                 </div>

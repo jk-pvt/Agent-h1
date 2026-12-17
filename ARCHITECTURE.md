@@ -1,7 +1,7 @@
-# ARCHITECTURE.md — FOUNDERMIND AI
+# ARCHITECTURE.md — CoFo AI
 
 ## System Overview
-FOUNDERMIND AI is a modular, local-first full-stack decision support system built around a single 12-step Central AI Orchestrator connected to 6 specialized intelligence modules and a shared SQLite knowledge base.
+CoFo AI is a modular, local-first full-stack decision support system built around a single 12-step Central AI Orchestrator connected to 6 specialized intelligence modules and a shared SQLite knowledge base.
 
 ```mermaid
 flowchart TD

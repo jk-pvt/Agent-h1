@@ -3,7 +3,7 @@ set -e
 
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
-echo "=== Starting FOUNDERMIND AI ==="
+echo "=== Starting CoFo AI ==="
 
 # 1. Start Ollama if not running
 if ! pgrep -x "ollama" >/dev/null 2>&1; then
@@ -28,7 +28,7 @@ npm run start -- -p 3000 >/tmp/foundermind_frontend.log 2>&1 &
 FRONTEND_PID=$!
 
 echo ""
-echo "FOUNDERMIND AI is running!"
+echo "CoFo AI is running!"
 echo "  Frontend: http://localhost:3000"
 echo "  Backend API Docs: http://localhost:8000/docs"
 echo ""

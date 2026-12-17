@@ -1,4 +1,4 @@
-# 3-Minute Demonstration Script — FOUNDERMIND AI
+# 3-Minute Demonstration Script — CoFo AI
 
 **Sample Startup:** CampusWash (AI-powered laundry pickup & delivery for college hostel students at ₹199/month)
 
@@ -21,4 +21,4 @@
   Show the Recharts Time-Saved breakdown (including human review & correction time) and download the PDF Intelligence Report.
 
 - **2:45–3:00 — Closing**  
-  *FOUNDERMIND AI — AI THINKS. EVIDENCE CHALLENGES. HUMANS DECIDE.*
+  *CoFo AI — AI THINKS. EVIDENCE CHALLENGES. HUMANS DECIDE.*

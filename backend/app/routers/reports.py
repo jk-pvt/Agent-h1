@@ -19,7 +19,7 @@ def download_pdf_report(
 ):
     startup = get_owned_startup(db, startup_id, current_user)
     pdf_bytes = generate_startup_pdf_report(db, startup)
-    safe_filename = f"foundermind_{startup.name.lower().replace(' ', '_')}_report.pdf"
+    safe_filename = f"cofo_ai_{startup.name.lower().replace(' ', '_')}_report.pdf"
     return Response(
         content=pdf_bytes,
         media_type="application/pdf",

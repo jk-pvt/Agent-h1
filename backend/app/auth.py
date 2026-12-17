@@ -34,7 +34,7 @@ def create_access_token(user_id: int, email: str) -> str:
 
 
 def get_or_create_demo_user(db: Session) -> User:
-    demo_email = "founder@foundermind.ai"
+    demo_email = "founder@cofo.ai"
     user = db.query(User).filter(User.email == demo_email).first()
     if not user:
         user = User(

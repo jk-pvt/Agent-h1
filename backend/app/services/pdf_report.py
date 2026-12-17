@@ -50,7 +50,7 @@ def generate_startup_pdf_report(db: Session, startup: Startup) -> bytes:
     pdf.add_page()
 
     # Header
-    _write_heading(pdf, "FOUNDERMIND AI - Intelligence Report", size=18, h=10)
+    _write_heading(pdf, "CoFo AI - Intelligence Report", size=18, h=10)
     pdf.set_x(pdf.l_margin)
     pdf.set_font("Helvetica", "I", 10)
     pdf.cell(

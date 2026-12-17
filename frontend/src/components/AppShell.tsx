@@ -17,6 +17,7 @@ import {
   FileDown,
   Settings,
   LogOut,
+  Cpu,
 } from "lucide-react";
 import {
   apiFetch,
@@ -56,7 +57,6 @@ export default function AppShell({ children, onStartupChange }: AppShellProps) {
   useEffect(() => {
     const token = getToken();
     if (!token) {
-      // Auto-provision demo mode if user visits app directly
       apiFetch<{ access_token: string }>("/api/auth/demo", { method: "POST" })
         .then((res) => {
           localStorage.setItem("fm_token", res.access_token);
@@ -99,16 +99,21 @@ export default function AppShell({ children, onStartupChange }: AppShellProps) {
   }
 
   return (
-    <div className="min-h-screen flex bg-slate-50 text-slate-900">
-      {/* Sidebar */}
-      <aside className="w-64 bg-slate-900 text-slate-100 flex flex-col shrink-0 border-r border-slate-800">
-        <div className="p-5 border-b border-slate-800">
-          <Link href="/" className="block">
-            <div className="text-base font-bold tracking-wide text-white">
-              FOUNDERMIND AI
+    <div className="min-h-screen flex bg-white text-zinc-950">
+      {/* Crisp White Sidebar with Monochrome Contrast */}
+      <aside className="w-64 bg-white text-zinc-900 flex flex-col shrink-0 border-r border-zinc-200">
+        <div className="p-5 border-b border-zinc-200">
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <div className="w-8 h-8 rounded-md bg-zinc-950 text-white flex items-center justify-center font-bold text-xs tracking-tight transition-transform group-hover:scale-105">
+              CF
             </div>
-            <div className="text-[11px] text-slate-400 mt-0.5">
-              Founder Decision Intelligence
+            <div>
+              <div className="text-base font-bold tracking-tight text-zinc-950">
+                CoFo AI
+              </div>
+              <div className="text-[11px] text-zinc-500">
+                Co-Founder Intelligence
+              </div>
             </div>
           </Link>
         </div>
@@ -121,10 +126,10 @@ export default function AppShell({ children, onStartupChange }: AppShellProps) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium transition-all ${
                   active
-                    ? "bg-blue-600 text-white"
-                    : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                    ? "bg-zinc-950 text-white shadow-sm"
+                    : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -134,10 +139,14 @@ export default function AppShell({ children, onStartupChange }: AppShellProps) {
           })}
         </nav>
 
-        <div className="p-3 border-t border-slate-800">
+        <div className="p-3 border-t border-zinc-200 space-y-2">
+          <div className="px-3 py-2 rounded-md bg-zinc-50 border border-zinc-200 text-[11px] text-zinc-600 flex items-center gap-2">
+            <Cpu className="w-3.5 h-3.5 text-zinc-950 shrink-0" />
+            <span>$0.00 Runtime • Local Ollama</span>
+          </div>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-2 px-3 py-2 text-sm text-slate-300 hover:bg-slate-800 hover:text-white rounded-md"
+            className="w-full flex items-center gap-2 px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 rounded-md transition-colors"
           >
             <LogOut className="w-4 h-4" />
             <span>Sign Out</span>
@@ -146,17 +155,17 @@ export default function AppShell({ children, onStartupChange }: AppShellProps) {
       </aside>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-14 bg-white border-b border-slate-200 px-6 flex items-center justify-between shrink-0">
+      <div className="flex-1 flex flex-col min-w-0 bg-zinc-50/50">
+        <header className="h-14 bg-white border-b border-zinc-200 px-6 flex items-center justify-between shrink-0 sticky top-0 z-20">
           <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Active Startup:
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+              Startup:
             </span>
             {startups.length > 0 ? (
               <select
                 value={selectedId ?? ""}
                 onChange={(e) => handleSelectStartup(Number(e.target.value))}
-                className="text-sm font-medium border border-slate-300 rounded-md px-2.5 py-1 bg-white text-slate-900"
+                className="text-sm font-medium border border-zinc-300 rounded-md px-2.5 py-1 bg-white text-zinc-950 focus:outline-none focus:border-zinc-950"
               >
                 {startups.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -167,20 +176,20 @@ export default function AppShell({ children, onStartupChange }: AppShellProps) {
             ) : (
               <Link
                 href="/onboarding"
-                className="text-sm font-medium text-blue-600 hover:underline"
+                className="text-sm font-semibold text-zinc-950 underline underline-offset-4 hover:text-zinc-600"
               >
-                + Create your first startup
+                + Onboard your first startup
               </Link>
             )}
           </div>
 
-          <div className="hidden md:flex items-center gap-2 text-xs font-semibold tracking-wide text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200">
-            <span className="w-2 h-2 rounded-full bg-violet-600" />
+          <div className="hidden md:flex items-center gap-2 text-[11px] font-semibold tracking-wider text-zinc-900 bg-white px-3 py-1.5 rounded-full border border-zinc-300">
+            <span className="w-2 h-2 rounded-full bg-zinc-950 animate-pulse-dot" />
             AI THINKS. EVIDENCE CHALLENGES. HUMANS DECIDE.
           </div>
         </header>
 
-        <main className="flex-1 p-6 overflow-y-auto">{children}</main>
+        <main className="flex-1 p-6 overflow-y-auto animate-enter">{children}</main>
       </div>
     </div>
   );

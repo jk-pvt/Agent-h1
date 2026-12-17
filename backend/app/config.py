@@ -7,7 +7,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 class Settings(BaseSettings):
-    app_name: str = "FOUNDERMIND AI"
+    app_name: str = "CoFo AI"
     app_env: str = "development"
     secret_key: str = "dev-local-secret-change-in-production"
     demo_mode: bool = True

@@ -38,7 +38,7 @@ export default function OnboardingPage() {
     e.preventDefault();
     setSubmitting(true);
     setError("");
-    setStatusMsg("Creating startup profile...");
+    setStatusMsg("Creating your CoFo startup profile...");
 
     try {
       const startup = await apiFetch<Startup>("/api/startups", {
@@ -56,7 +56,7 @@ export default function OnboardingPage() {
       setActiveStartupId(startup.id);
 
       if (file) {
-        setStatusMsg("Uploading & extracting document...");
+        setStatusMsg("Extracting & sanitizing uploaded document...");
         const fd = new FormData();
         fd.append("file", file);
         await apiFetch<StartupDocument>(`/api/documents/${startup.id}/upload`, {
@@ -65,7 +65,7 @@ export default function OnboardingPage() {
         });
       }
 
-      setStatusMsg("Startup created! Redirecting to Assumption Intelligence...");
+      setStatusMsg("Profile ready! Launching Assumption Intelligence...");
       router.push("/modules/assumptions");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to create startup");
@@ -77,20 +77,19 @@ export default function OnboardingPage() {
   return (
     <AppShell>
       <div className="max-w-3xl mx-auto">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">
-              Startup Onboarding &amp; Document Upload
+            <h1 className="text-2xl font-bold text-zinc-950 tracking-tight">
+              Tell CoFo About Your Startup
             </h1>
-            <p className="text-sm text-slate-600 mt-1">
-              Provide your business context and upload pitch decks or notes
-              (PDF, PPTX, XLSX, TXT).
+            <p className="text-sm text-zinc-600 mt-1">
+              Share your idea, pricing, and documents (PDF, PPTX, XLSX, TXT). Everything stays local on your machine.
             </p>
           </div>
           <button
             type="button"
             onClick={fillSampleCampusWash}
-            className="px-3 py-1.5 text-xs font-semibold bg-violet-50 text-violet-700 border border-violet-200 rounded-md hover:bg-violet-100"
+            className="shrink-0 px-3.5 py-2 text-xs font-semibold bg-white text-zinc-950 border border-zinc-950 rounded-md hover:bg-zinc-950 hover:text-white transition-colors"
           >
             Load Sample: CampusWash
           </button>
@@ -98,11 +97,11 @@ export default function OnboardingPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="bg-white border border-slate-200 rounded-lg p-6 space-y-4"
+          className="card-bw p-6 space-y-4"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
                 Startup Name *
               </label>
               <input
@@ -111,17 +110,17 @@ export default function OnboardingPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. CampusWash"
-                className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm"
+                className="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-zinc-950"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
                 Business Stage
               </label>
               <select
                 value={stage}
                 onChange={(e) => setStage(e.target.value)}
-                className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm bg-white"
+                className="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:border-zinc-950"
               >
                 <option>Idea</option>
                 <option>Pre-Seed</option>
@@ -134,7 +133,7 @@ export default function OnboardingPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
                 Target Customers
               </label>
               <input
@@ -142,11 +141,11 @@ export default function OnboardingPage() {
                 value={targetCustomers}
                 onChange={(e) => setTargetCustomers(e.target.value)}
                 placeholder="e.g. College hostel students"
-                className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm"
+                className="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-zinc-950"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
                 Location
               </label>
               <input
@@ -154,13 +153,13 @@ export default function OnboardingPage() {
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="e.g. Bengaluru, India"
-                className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm"
+                className="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-zinc-950"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
               Pricing &amp; Revenue Model
             </label>
             <input
@@ -168,56 +167,56 @@ export default function OnboardingPage() {
               value={pricingModel}
               onChange={(e) => setPricingModel(e.target.value)}
               placeholder="e.g. ₹199/month subscription"
-              className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm"
+              className="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-zinc-950"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
-              Known Competitors / Alternatives
+            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
+              Known Competitors / Workarounds
             </label>
             <input
               type="text"
               value={competitors}
               onChange={(e) => setCompetitors(e.target.value)}
               placeholder="e.g. Local Dhobi, UClean"
-              className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm"
+              className="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-zinc-950"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
-              Business Description &amp; Key Claims *
+            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
+              Business Description &amp; Claims to Stress-Test *
             </label>
             <textarea
               required
               rows={5}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Describe the problem, solution, unit economics, and key claims..."
-              className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm"
+              placeholder="Describe the problem, solution, unit economics, and any early survey notes..."
+              className="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-zinc-950"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
               Supporting Document (PDF, PPTX, XLSX, TXT, MD)
             </label>
             <input
               type="file"
               accept=".pdf,.pptx,.xlsx,.txt,.md,.csv"
               onChange={(e) => setFile(e.target.files?.[0] || null)}
-              className="block w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200"
+              className="block w-full text-sm text-zinc-600 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border file:border-zinc-300 file:text-xs file:font-semibold file:bg-zinc-50 file:text-zinc-950 hover:file:bg-zinc-100"
             />
           </div>
 
           {statusMsg && (
-            <div className="text-sm text-blue-700 bg-blue-50 border border-blue-200 rounded-md p-3">
+            <div className="text-sm text-zinc-950 bg-zinc-50 border border-zinc-300 rounded-md p-3">
               {statusMsg}
             </div>
           )}
           {error && (
-            <div className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-md p-3">
+            <div className="text-sm text-zinc-950 bg-zinc-100 border border-zinc-950 rounded-md p-3 font-medium">
               {error}
             </div>
           )}
@@ -226,9 +225,9 @@ export default function OnboardingPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-md hover:bg-blue-700 disabled:opacity-50"
+              className="px-5 py-2.5 bg-zinc-950 text-white text-sm font-semibold rounded-md hover:bg-zinc-800 disabled:opacity-50 transition-colors"
             >
-              {submitting ? "Saving..." : "Create Startup & Continue"}
+              {submitting ? "Saving..." : "Save Startup & Audit Assumptions →"}
             </button>
           </div>
         </form>

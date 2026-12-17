@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { apiFetch } from "@/lib/api";
 
 interface DecisionModalProps {
@@ -29,6 +29,11 @@ const DECISIONS = [
   "Request Additional Evidence",
 ] as const;
 
+const CRITICAL_PROMPTS = [
+  "Did I verify the underlying claim with real customer conversations?",
+  "If this assumption is wrong, what breaks first in the business?",
+];
+
 export default function DecisionModal({
   startupId,
   entityType,
@@ -39,14 +44,29 @@ export default function DecisionModal({
   onClose,
   onSaved,
 }: DecisionModalProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+
   const [decision, setDecision] = useState<(typeof DECISIONS)[number]>("Approve");
   const [comments, setComments] = useState("");
   const [modifiedDesc, setModifiedDesc] = useState(initialDescription);
   const [modifiedCriteria, setModifiedCriteria] = useState(
     initialSuccessCriteria || ""
   );
+  const [reviewMinutes, setReviewMinutes] = useState(3);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+    const handleClose = () => onClose();
+    dialog.addEventListener("close", handleClose);
+    return () => dialog.removeEventListener("close", handleClose);
+  }, [onClose]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -68,10 +88,11 @@ export default function DecisionModal({
             entityType === "experiment" && modifiedCriteria
               ? modifiedCriteria
               : null,
+          human_review_minutes: reviewMinutes,
         }),
       });
+      dialogRef.current?.close();
       onSaved();
-      onClose();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to save decision");
     } finally {
@@ -80,29 +101,43 @@ export default function DecisionModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-lg border border-slate-200 shadow-xl max-w-lg w-full p-6">
-        <div className="flex items-start justify-between mb-4">
+    <dialog ref={dialogRef} aria-labelledby={titleId}>
+      <div className="p-6 bg-white text-zinc-950">
+        <div className="flex items-start justify-between mb-4 pb-3 border-b border-zinc-200">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-violet-700">
-              Human Judgment Gate
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-zinc-500">
+              <span className="w-1.5 h-1.5 rounded-full bg-zinc-950" />
+              Human Judgment Checkpoint
             </span>
-            <h3 className="text-lg font-semibold text-slate-900 mt-0.5">
+            <h1 id={titleId} className="text-lg font-bold text-zinc-950 mt-1">
               {title}
-            </h3>
+            </h1>
           </div>
           <button
-            onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 text-sm"
+            type="button"
+            onClick={() => dialogRef.current?.close()}
+            className="text-xs font-medium text-zinc-500 hover:text-zinc-950 border border-zinc-200 px-2.5 py-1 rounded-md"
           >
-            Close
+            Esc
           </button>
+        </div>
+
+        {/* Critical Thinking Prompts */}
+        <div className="mb-4 bg-zinc-50 border border-zinc-200 rounded-lg p-3 space-y-1">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+            Critical Thinking Check
+          </div>
+          {CRITICAL_PROMPTS.map((q) => (
+            <div key={q} className="text-xs text-zinc-700">
+              • {q}
+            </div>
+          ))}
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1.5">
-              Founder Decision
+            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-2">
+              Your Decision
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {DECISIONS.map((d) => (
@@ -110,10 +145,10 @@ export default function DecisionModal({
                   type="button"
                   key={d}
                   onClick={() => setDecision(d)}
-                  className={`px-3 py-2 text-xs font-semibold rounded-md border text-center transition-colors ${
+                  className={`px-3 py-2 text-xs font-semibold rounded-md border transition-colors ${
                     decision === d
-                      ? "bg-slate-900 text-white border-slate-900"
-                      : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
+                      ? "bg-zinc-950 text-white border-zinc-950"
+                      : "bg-white text-zinc-800 border-zinc-300 hover:border-zinc-950"
                   }`}
                 >
                   {d}
@@ -123,69 +158,85 @@ export default function DecisionModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
-              Edit Statement (optional)
+            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
+              Refine Statement (Optional)
             </label>
             <textarea
               rows={3}
               value={modifiedDesc}
               onChange={(e) => setModifiedDesc(e.target.value)}
-              className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-md border border-zinc-300 px-3 py-2 text-sm bg-white focus:outline-none focus:border-zinc-950"
             />
           </div>
 
           {entityType === "experiment" && (
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
-                Founder-Selected Success Criteria
+              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
+                Founder-Defined Success Criteria
               </label>
               <input
                 type="text"
                 value={modifiedCriteria}
                 onChange={(e) => setModifiedCriteria(e.target.value)}
                 placeholder="e.g., >= 60% of 20 students willing to pre-pay ₹199/mo"
-                className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-md border border-zinc-300 px-3 py-2 text-sm bg-white focus:outline-none focus:border-zinc-950"
               />
             </div>
           )}
 
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
-              Founder Rationale / Comments
-            </label>
-            <textarea
-              rows={2}
-              value={comments}
-              onChange={(e) => setComments(e.target.value)}
-              placeholder="Explain why you approve, challenge, or need more evidence..."
-              className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-            />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
+                Your Rationale / Notes
+              </label>
+              <textarea
+                rows={2}
+                autoFocus
+                value={comments}
+                onChange={(e) => setComments(e.target.value)}
+                placeholder="Why are you approving, challenging, or rejecting this?"
+                className="w-full rounded-md border border-zinc-300 px-3 py-2 text-sm bg-white focus:outline-none focus:border-zinc-950"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">
+                Review Time (min)
+              </label>
+              <input
+                type="number"
+                min={0}
+                step={0.5}
+                value={reviewMinutes}
+                onChange={(e) => setReviewMinutes(Number(e.target.value))}
+                className="w-full rounded-md border border-zinc-300 px-3 py-2 text-sm bg-white focus:outline-none focus:border-zinc-950"
+              />
+            </div>
           </div>
 
           {error && (
-            <div className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-md p-2.5">
+            <div className="text-xs text-zinc-950 bg-zinc-100 border border-zinc-950 rounded-md p-2.5 font-medium">
               {error}
             </div>
           )}
 
-          <div className="flex justify-end gap-2 pt-2">
+          <div className="flex justify-end gap-2 pt-2 border-t border-zinc-200">
             <button
               type="button"
-              onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-slate-700 border border-slate-300 rounded-md hover:bg-slate-50"
+              onClick={() => dialogRef.current?.close()}
+              className="px-4 py-2 text-sm font-medium text-zinc-700 border border-zinc-300 rounded-md hover:border-zinc-950"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 disabled:opacity-50"
+              className="px-4 py-2 text-sm font-semibold text-white bg-zinc-950 rounded-md hover:bg-zinc-800 disabled:opacity-50"
             >
-              {saving ? "Recording..." : "Record Decision"}
+              {saving ? "Recording..." : "Confirm Decision"}
             </button>
           </div>
         </form>
       </div>
-    </div>
+    </dialog>
   );
 }
